@@ -75,7 +75,7 @@ export function Workspace() {
       </aside>
       <main className="ws-stage">
         <div style={{ width: (d.w + pad * 2) * scale, height: (d.h + pad * 2) * scale }}>
-          <div className={`device ${dev.os}`} style={{ transform: `scale(${scale})`, transformOrigin: "top left", padding: pad }}>
+          <div className={`device ${dev.os}`} style={{ width: d.w + pad * 2, height: d.h + pad * 2, transform: `scale(${scale})`, transformOrigin: "top left", padding: pad }}>
             <div className="notch" />
             <div className={`phone ${dev.os}`} style={style} data-device={dev.key}>
               <div className="statusbar" aria-hidden="true"><span className="sb-time">{time}</span><StatusIcons online={online} /></div>
