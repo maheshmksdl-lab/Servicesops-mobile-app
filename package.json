@@ -1,0 +1,24 @@
+{
+  "name": "evoq-serviceops-mobile-prototype",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Interactive DESIGN prototype for EVOQ ServiceOps mobile. Not the production Flutter app.",
+  "scripts": {
+    "dev": "vite --port 5273",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 5273"
+  },
+  "dependencies": {
+    "@phosphor-icons/react": "^2.1.10",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11"
+  }
+}
