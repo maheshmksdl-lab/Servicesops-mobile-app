@@ -1,0 +1,9 @@
+{
+  "name": "EVOQ - Update CM-15 and RQ-03",
+  "id": "evoq-update-cm15-rq03",
+  "api": "1.0.0",
+  "main": "code.js",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page",
+  "networkAccess": { "allowedDomains": ["none"] }
+}
