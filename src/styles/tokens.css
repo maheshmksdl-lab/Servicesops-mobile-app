@@ -27,6 +27,19 @@
   /* chart */
   --chart-1: #F59E0B; --chart-2: #111111; --chart-3: #2563EB; --chart-4: #16A34A; --chart-5: #E87BA4; --chart-6: #9CA3AF;
 }
+/* company colour themes (light mode only; amber is the default above) */
+:root[data-brand="blue"]:not([data-theme="dark"]) {
+  --primary: #2563EB; --primary-hover: #3B82F6; --primary-pressed: #1D4ED8; --on-primary: #FFFFFF;
+  --primary-text: #1D4ED8; --primary-10: rgba(37,99,235,.10); --primary-16: rgba(37,99,235,.16); --focus: #1D4ED8; --chart-1: #2563EB;
+}
+:root[data-brand="green"]:not([data-theme="dark"]) {
+  --primary: #16A34A; --primary-hover: #22C55E; --primary-pressed: #15803D; --on-primary: #FFFFFF;
+  --primary-text: #15803D; --primary-10: rgba(22,163,74,.10); --primary-16: rgba(22,163,74,.16); --focus: #15803D; --chart-1: #16A34A;
+}
+:root[data-brand="red"]:not([data-theme="dark"]) {
+  --primary: #DC2626; --primary-hover: #EF4444; --primary-pressed: #B91C1C; --on-primary: #FFFFFF;
+  --primary-text: #B91C1C; --primary-10: rgba(220,38,38,.10); --primary-16: rgba(220,38,38,.16); --focus: #B91C1C; --chart-1: #DC2626;
+}
 :root[data-theme="dark"] {
   --primary: #FBBF24; --primary-hover: #FDE68A; --primary-pressed: #F59E0B; --on-primary: #111111; --primary-text: #FBBF24;
   --primary-10: rgba(251,191,36,.10); --primary-16: rgba(251,191,36,.16);

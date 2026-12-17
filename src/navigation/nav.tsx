@@ -5,6 +5,7 @@ export interface Route { name: string; params?: Record<string, string>; key: str
 export type Tab = "home" | "work" | "dispatch" | "records" | "more" | "today" | "jobs" | "van" | "time";
 export type Stage = "splash" | "login" | "forgot" | "forgot-sent" | "reset" | "register" | "verify" | "invite" | "onboarding" | "app";
 export type DemoState = "normal" | "loading" | "empty" | "error";
+export type Brand = "amber" | "blue" | "green" | "red";
 
 export interface Toast { id: number; msg: string; tone: "success" | "error" | "info" }
 export interface ConfirmOpts { title: string; body?: string; confirm: string; tone?: "danger" | "primary"; onConfirm: () => void; reason?: { label: string; required?: boolean; options?: string[] }; onReason?: (r: string) => void }
@@ -13,6 +14,8 @@ interface Ctx {
   stage: Stage; setStage: (s: Stage) => void;
   role: Role; setRole: (r: Role) => void;
   theme: "light" | "dark"; setTheme: (t: "light" | "dark") => void;
+  brand: Brand; setBrand: (b: Brand) => void;
+  statusBlock: boolean; setStatusBlock: (b: boolean) => void;
   demoState: DemoState; setDemoState: (d: DemoState) => void;
   tab: Tab; route: Route; stack: Route[];
   setTab: (t: Tab) => void; push: (name: string, params?: Record<string, string>) => void; pop: () => void; replace: (name: string, params?: Record<string, string>) => void; popToRoot: () => void;
@@ -52,6 +55,8 @@ export function NavProvider({ children, initialRole = "Service manager" as Role 
   const [stage, setStage] = useState<Stage>("splash");
   const [role, setRoleState] = useState<Role>(initialRole);
   const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [brand, setBrand] = useState<Brand>("amber");
+  const [statusBlock, setStatusBlock] = useState(false);
   const [demoState, setDemoState] = useState<DemoState>("normal");
   const [tab, setTabState] = useState<Tab>("home");
   const [stacks, setStacks] = useState<Record<string, Route[]>>({});
@@ -102,9 +107,9 @@ export function NavProvider({ children, initialRole = "Service manager" as Role 
   }, []);
 
   const v = useMemo<Ctx>(() => ({
-    stage, setStage, role, setRole, theme, setTheme, demoState, setDemoState, tab, route, stack, setTab, push, pop, replace, popToRoot, go, openIn, drawer, setDrawer,
+    stage, setStage, role, setRole, theme, setTheme, brand, setBrand, statusBlock, setStatusBlock, demoState, setDemoState, tab, route, stack, setTab, push, pop, replace, popToRoot, go, openIn, drawer, setDrawer,
     sheet, openSheet: setSheet, closeSheet: () => setSheet(null), confirmOpts, confirm: setConfirm, closeConfirm: () => setConfirm(null), toasts, toast, online, setOnline, dir,
-  }), [stage, role, theme, demoState, tab, route, stack, drawer, sheet, confirmOpts, toasts, online, dir, setTab, push, pop, replace, popToRoot, go, openIn, setRole, toast]);
+  }), [stage, role, theme, brand, statusBlock, demoState, tab, route, stack, drawer, sheet, confirmOpts, toasts, online, dir, setTab, push, pop, replace, popToRoot, go, openIn, setRole, toast]);
 
   return <NavCtx.Provider value={v}>{children}</NavCtx.Provider>;
 }

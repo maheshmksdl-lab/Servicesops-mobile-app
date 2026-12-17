@@ -49,10 +49,12 @@ function StatusIcons({ online }: { online: boolean }) {
 }
 
 export function Workspace() {
-  const { theme, setTheme, role, setRole, demoState, setDemoState, stage, setStage, go, openIn, online } = useNav(); const { reset } = useStore();
+  const { theme, setTheme, brand, statusBlock, role, setRole, demoState, setDemoState, stage, setStage, go, openIn, online } = useNav(); const { reset } = useStore();
   const [dev, setDev] = useState(DEVICES[1]); const [win, setWin] = useState({ w: window.innerWidth, h: window.innerHeight });
   useEffect(() => { const f = () => setWin({ w: window.innerWidth, h: window.innerHeight }); window.addEventListener("resize", f); return () => window.removeEventListener("resize", f); }, []);
   useEffect(() => { document.documentElement.dataset.theme = theme; }, [theme]);
+  useEffect(() => { document.documentElement.dataset.brand = brand; }, [brand]);
+  useEffect(() => { document.documentElement.dataset.statusStyle = statusBlock ? "block" : "soft"; }, [statusBlock]);
   const full = win.w < 520; const d = full ? { ...dev, w: win.w, h: win.h } : dev;
   // stage padding (24px each side) + panel width (300px + 1px border) must be subtracted so the frame never overflows
   const pad = full ? 0 : dev.os === "ios" ? 12 : 10; const avail = win.h - 48;

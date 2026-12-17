@@ -160,12 +160,12 @@ export function ProfileScreen() {
 }
 
 export function PreferencesScreen() {
-  const { theme, setTheme, toast } = useNav(); const [layout, setLayout] = useState("clean"); const [size, setSize] = useState("md"); const [n, setN] = useState({ push: true, sla: true, assign: true, bill: false }); const [brand, setBrand] = useState("amber");
+  const { theme, setTheme, brand, setBrand, toast } = useNav(); const [layout, setLayout] = useState("clean"); const [size, setSize] = useState("md"); const [n, setN] = useState({ push: true, sla: true, assign: true, bill: false });
   return (<><AppBar title="Preferences" /><Page>
     <Section title="Appearance"><Card><Field label="Theme"><Segmented value={theme} onChange={v => setTheme(v as "light" | "dark")} options={[{ key: "light", label: "Light" }, { key: "dark", label: "Dark" }]} /></Field>
       <div style={{ height: 12 }} /><Field label="Home layout"><Segmented value={layout} onChange={setLayout} options={[{ key: "classic", label: "Classic" }, { key: "compact", label: "Compact" }, { key: "clean", label: "Clean" }, { key: "minimal", label: "Minimal" }]} /></Field>
       <div style={{ height: 12 }} /><Field label="Text size"><Segmented value={size} onChange={setSize} options={[{ key: "sm", label: "Small" }, { key: "md", label: "Default" }, { key: "lg", label: "Large" }]} /></Field>
-      <div style={{ height: 12 }} /><Field label="Company colour theme" helper="Set by a manager in Settings → Appearance. Light mode only."><ChipRow>{["amber", "blue", "green", "red"].map(c => <Chip key={c} label={c} selected={brand === c} onClick={() => setBrand(c)} />)}</ChipRow></Field></Card></Section>
+      <div style={{ height: 12 }} /><Field label="Company colour theme" helper="Set by a manager in Settings → Appearance. Light mode only."><ChipRow>{(["amber", "blue", "green", "red"] as const).map(c => <Chip key={c} label={c} selected={brand === c} onClick={() => setBrand(c)} />)}</ChipRow></Field></Card></Section>
     <Section title="Notifications"><Card><Toggle label="Push notifications" on={n.push} onChange={b => setN({ ...n, push: b })} /><Toggle label="SLA at risk" on={n.sla} onChange={b => setN({ ...n, sla: b })} /><Toggle label="Job assigned or changed" on={n.assign} onChange={b => setN({ ...n, assign: b })} /><Toggle label="Billing updates" on={n.bill} onChange={b => setN({ ...n, bill: b })} /></Card></Section>
     <Button onClick={() => toast("Preferences saved")}>Save preferences</Button>
   </Page></>);

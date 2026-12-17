@@ -101,6 +101,15 @@ h1, h2, h3, p { margin: 0; }
 /* ───── Badges / chips ───── */
 .badge { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: var(--r-full); font-size: 12px; line-height: 16px; font-weight: 600; white-space: nowrap; }
 .badge i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+/* Settings → Appearance → Colour-block status: solid filled status badges */
+[data-status-style="block"] .badge { border-radius: var(--r-xs); }
+[data-status-style="block"] .badge.t-neutral { background: var(--neutral); color: var(--surface); }
+[data-status-style="block"] .badge.t-info { background: var(--info-solid); color: #fff; }
+[data-status-style="block"] .badge.t-success { background: var(--success-solid); color: #fff; }
+[data-status-style="block"] .badge.t-warning { background: var(--warning-solid); color: #111; }
+[data-status-style="block"] .badge.t-error { background: var(--error-solid); color: #fff; }
+[data-status-style="block"] .badge.t-primary { background: var(--primary); color: var(--on-primary); }
+[data-theme="dark"][data-status-style="block"] .badge:is(.t-info, .t-success, .t-error) { color: #111; }
 .t-neutral { background: var(--neutral-bg); color: var(--neutral); } .t-info { background: var(--info-bg); color: var(--info); } .t-success { background: var(--success-bg); color: var(--success); }
 .t-warning { background: var(--warning-bg); color: var(--warning); } .t-error { background: var(--error-bg); color: var(--error); } .t-primary { background: var(--primary-16); color: var(--primary-text); }
 .prio { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; }
